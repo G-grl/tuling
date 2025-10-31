@@ -1,0 +1,488 @@
+/* 游戏菜单页面样式 */
+.game-menu-container {
+  height: 100vh;
+  background: linear-gradient(to bottom, #0a0a0a, #171717, #0a0a0a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  position: relative;
+  
+}
+
+/* 背景图案 */
+.background-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  opacity: 0.05;
+  background-image: 
+    repeating-linear-gradient(0deg, #d97706 0px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg, #d97706 0px, transparent 1px, transparent 40px);
+}
+
+/* 背景图 */
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.18;
+}
+
+/* 主要内容区域 */
+.main-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 800rpx;
+  margin: 0 auto;
+  padding: 0 48rpx;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* 头部区域（页面偏上） */
+.header-section {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 15%);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 900rpx;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.welcome-text {
+  color: #fbbf24;
+  font-size: 48rpx;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.user-type {
+  color: #f59e0b;
+  font-size: 28rpx;
+  opacity: 0.5;
+  display: block;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 32rpx;
+  background-color: rgba(217, 119, 6, 0.1);
+  border: 2rpx solid rgba(217, 119, 6, 0.3);
+  border-radius: 12rpx;
+  color: #f59e0b;
+  font-size: 28rpx;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:active {
+  opacity: 1;
+  background-color: rgba(217, 119, 6, 0.2);
+}
+
+.logout-img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.logout-text {
+  font-size: 28rpx;
+}
+
+/* 开始新游戏按钮 */
+.new-game-btn {
+  width: 100%;
+  margin-bottom: 48rpx;
+  padding: 48rpx;
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.4), rgba(217, 119, 6, 0.3));
+  border: 4rpx solid rgba(217, 119, 6, 0.5);
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.new-game-btn:active {
+  transform: scale(0.98);
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.6), rgba(217, 119, 6, 0.5));
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  gap: 32rpx;
+}
+
+.btn-icon-wrapper {
+  padding: 24rpx;
+  background-color: rgba(217, 119, 6, 0.3);
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+}
+
+.btn-icon {
+  font-size: 64rpx;
+  color: #fbbf24;
+}
+
+.btn-text-wrapper {
+  flex: 1;
+  text-align: left;
+}
+
+.btn-title {
+  color: #f3f4f6;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.btn-subtitle {
+  color: #f59e0b;
+  font-size: 28rpx;
+  opacity: 0.7;
+  display: block;
+}
+
+.btn-arrow {
+  font-size: 48rpx;
+  color: #fbbf24;
+  transition: all 0.3s ease;
+}
+
+/* 存档列表区域 */
+.saves-section {
+  margin-bottom: 48rpx;
+}
+
+.saves-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+
+.saves-icon {
+  font-size: 40rpx;
+  color: #f59e0b;
+  opacity: 0.7;
+}
+
+.saves-title {
+  color: #fbbf24;
+  font-size: 40rpx;
+  font-weight: 600;
+}
+
+.saves-divider {
+  flex: 1;
+  height: 2rpx;
+  background-color: rgba(217, 119, 6, 0.3);
+}
+
+/* 存档列表 */
+.saves-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* 空存档状态 */
+.empty-saves {
+  padding: 96rpx 48rpx;
+  text-align: center;
+  background-color: rgba(38, 38, 38, 0.3);
+  border: 2rpx solid rgba(217, 119, 6, 0.2);
+  border-radius: 16rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  opacity: 0.3;
+  display: block;
+  margin-bottom: 32rpx;
+}
+
+.empty-text {
+  color: #f59e0b;
+  font-size: 32rpx;
+  opacity: 0.5;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.empty-note {
+  color: #f59e0b;
+  font-size: 28rpx;
+  opacity: 0.3;
+  display: block;
+}
+
+/* 存档项 */
+.save-item {
+  padding: 32rpx;
+  background-color: rgba(38, 38, 38, 0.3);
+  border: 2rpx solid rgba(217, 119, 6, 0.2);
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.save-item:active {
+  border-color: rgba(180, 83, 9, 0.4);
+  background-color: rgba(38, 38, 38, 0.5);
+}
+
+.save-info {
+  flex: 1;
+  margin-bottom: 16rpx;
+}
+
+.save-header {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.save-name {
+  color: #fbbf24;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.progress-badge {
+  padding: 8rpx 16rpx;
+  background-color: rgba(217, 119, 6, 0.3);
+  border: 2rpx solid rgba(180, 83, 9, 0.3);
+  border-radius: 8rpx;
+}
+
+.progress-text {
+  color: #fbbf24;
+  font-size: 24rpx;
+}
+
+.save-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.save-time {
+  color: #f59e0b;
+  font-size: 24rpx;
+  opacity: 0.5;
+}
+
+/* 存档操作按钮 */
+.save-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.continue-btn {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 32rpx;
+  background-color: rgba(180, 83, 9, 0.4);
+  border: 2rpx solid rgba(217, 119, 6, 0.5);
+  border-radius: 12rpx;
+  color: #fef3c7;
+  font-size: 28rpx;
+  transition: all 0.3s ease;
+}
+
+.continue-btn:active {
+  background-color: rgba(180, 83, 9, 0.6);
+}
+
+.continue-icon {
+  font-size: 32rpx;
+}
+
+.continue-text {
+  font-size: 28rpx;
+}
+
+.delete-btn {
+  padding: 16rpx;
+  background: none;
+  border: none;
+  color: #ef4444;
+  opacity: 0.7;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:active {
+  opacity: 1;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.delete-icon {
+  font-size: 32rpx;
+}
+
+/* 删除确认对话框 */
+.delete-dialog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.dialog-content {
+  position: relative;
+  width: 80%;
+  max-width: 600rpx;
+  background-color: #171717;
+  border: 2rpx solid rgba(217, 119, 6, 0.3);
+  border-radius: 16rpx;
+  padding: 48rpx;
+}
+
+.dialog-header {
+  margin-bottom: 48rpx;
+}
+
+.dialog-title {
+  color: #fbbf24;
+  font-size: 40rpx;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.dialog-description {
+  color: #f59e0b;
+  font-size: 28rpx;
+  opacity: 0.7;
+  display: block;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 24rpx;
+}
+
+.dialog-cancel {
+  flex: 1;
+  padding: 24rpx;
+  background-color: rgba(38, 38, 38, 0.8);
+  border: 2rpx solid rgba(217, 119, 6, 0.3);
+  border-radius: 12rpx;
+  color: #fbbf24;
+  font-size: 32rpx;
+  transition: all 0.3s ease;
+}
+
+.dialog-cancel:active {
+  background-color: rgba(38, 38, 38, 1);
+}
+
+.dialog-confirm {
+  flex: 1;
+  padding: 24rpx;
+  background-color: rgba(239, 68, 68, 0.6);
+  border: 2rpx solid rgba(239, 68, 68, 0.8);
+  border-radius: 12rpx;
+  color: #ffffff;
+  font-size: 32rpx;
+  transition: all 0.3s ease;
+}
+
+.dialog-confirm:active {
+  background-color: rgba(239, 68, 68, 0.8);
+}
+
+.cancel-text,
+.confirm-text {
+  font-size: 32rpx;
+}
+
+/* 普通操作按钮区域 */
+.action-buttons {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12%;
+  width: 92%;
+  max-width: 800rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  z-index: 100;
+}
+
+.primary-btn,
+.secondary-btn {
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  padding: 24rpx 32rpx;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+}
+
+.primary-btn {
+  background-color: #f59e0b;
+  color: #111827;
+  border: none;
+}
+
+.secondary-btn {
+  background-color: transparent;
+  color: #fbbf24;
+  border: 2rpx solid rgba(217, 119, 6, 0.6);
+}
+
+.primary-btn:active,
+.secondary-btn:active {
+  opacity: 0.85;
+}
+
+/* 统一宽度：头部与底部按钮容器 */
+.header-section,
+.action-buttons {
+  width: 92%;
+  max-width: 900rpx;
+  padding: 0 32rpx; /* 左右边距 */
+  box-sizing: border-box;
+}

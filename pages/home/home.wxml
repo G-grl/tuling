@@ -1,0 +1,43 @@
+<!-- 首页界面 -->
+<view class="home-container">
+  <!-- 背景图案 -->
+  <view class="background-pattern"></view>
+  
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- Logo/标题区域 -->
+    <view class="logo-section">
+      <view class="logo-icon">🏚️</view>
+      <text class="game-title">遗产迷雾</text>
+      <view class="title-divider"></view>
+      <text class="game-subtitle">Inheritance Mist</text>
+      <text class="game-description">一个关于真相与背叛的推理之旅</text>
+    </view>
+
+    <!-- 游戏描述 -->
+    <view class="description-section">
+      <text class="description-text">
+        富可敌国的女族长埃莉诺突然死亡。
+        \n三位继承人，各怀心事。真相藏在谎言之下。
+        \n作为委托人，你需要与他们对话，收集证据，揭开遗产背后的秘密。
+      </text>
+    </view>
+
+    <!-- 操作按钮区域 -->
+    <view class="action-buttons">
+
+      <!-- 登录按钮（点击先请求微信授权，再登录） -->
+      <button class="auth-btn" bindtap="onLoginWithWechat">
+        <text class="btn-icon">🔑</text>
+        <text class="btn-text">登录进行调查</text>
+      </button>
+
+
+    </view>
+
+    <!-- 页脚信息 -->
+    <view class="footer-info">
+      <text class="footer-text">使用 AI 驱动的对话系统 · 多重结局 · 自动存档</text>
+    </view>
+  </view>
+</view>

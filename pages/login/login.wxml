@@ -1,0 +1,37 @@
+<!-- 登录页面界面 -->
+<view class="login-container">
+  <!-- 背景图案 -->
+  <view class="background-pattern"></view>
+  
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- 返回按钮 -->
+    <button class="back-btn" bindtap="onBackToHome">
+      <image class="back-icon-img" src="/images/back.png" mode="widthFix" />
+      <text class="back-text">返回</text>
+    </button>
+
+    <!-- 表单容器 -->
+    <view class="form-container">
+      <!-- 标题区域 -->
+      <view class="form-header">
+        <text class="form-title">欢迎回来</text>
+        <text class="form-subtitle">登录以继续你的调查</text>
+      </view>
+
+        <!-- 微信登录 -->
+        <view class="alt-auth">
+          <button 
+            class="wx-login-btn" 
+            type="button" 
+            open-type="getPhoneNumber"
+            bindgetphonenumber="onGetPhoneNumber"
+            disabled="{{isLoading}}"
+          >
+            <text class="wx-login-icon">🟩</text>
+            <text class="wx-login-text">{{isLoading ? '登录中...' : '使用微信登录'}}</text>
+          </button>
+        </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,81 @@
+<!-- 证物页面 -->
+<view class="page">
+  <!-- 顶部导航栏 -->
+  <view class="top-bar">
+    <view class="top-bar-content">
+      <view class="top-bar-left">
+        <view>
+          <text class="location-text">遗产迷雾 - 证物档案</text>
+          <text class="page-title">证据收集与分析</text>
+        </view>
+      </view>
+      <view class="top-bar-right">
+        <text class="status-text">稳定</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主内容区域 -->
+  <view class="main-content">
+    <!-- 搜索栏 -->
+    <view class="search-section">
+      <view class="search-container">
+        <input 
+          class="search-input"
+          placeholder="搜索证物..."
+          value="{{searchQuery}}"
+          bindinput="onSearchInput"
+        />
+      </view>
+    </view>
+
+    <!-- 类型筛选 -->
+    <view class="filter-section">
+      <view class="filter-tabs">
+        <view 
+          wx:for="{{types}}" 
+          wx:key="id"
+          class="filter-tab {{selectedType === item.id ? 'filter-tab-active' : ''}}"
+          data-type="{{item.id}}"
+          bindtap="selectType"
+        >
+          <text class="filter-text">{{item.label}}</text>
+          <view wx:if="{{item.count > 0}}" class="count-badge">
+            <text class="count-text">{{item.count}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 线索列表 -->
+    <scroll-view class="evidence-list" scroll-y="true">
+      <view class="evidence-list-container">
+        <view 
+          wx:for="{{filteredEvidence}}" 
+          wx:key="id"
+          class="evidence-item"
+        >
+          <!-- 线索信息 -->
+          <view class="evidence-info">
+            <view class="evidence-header">
+              <text class="evidence-name">{{item.name}}</text>
+            </view>
+            <view class="evidence-meta">
+              <view class="type-badge-inline type-{{item.type}}">
+                <text class="type-text">{{item.typeLabel}}</text>
+              </view>
+              <text class="evidence-source">{{item.source}}</text>
+            </view>
+            <text class="evidence-description">{{item.description}}</text>
+          </view>
+        </view>
+
+        <!-- 空状态 -->
+        <view wx:if="{{filteredEvidence.length === 0}}" class="empty-state">
+          <text class="empty-text">暂无线索</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+</view>

@@ -1,0 +1,322 @@
+/* 地图页面样式 */
+.page {
+  height: 100vh;
+  background: linear-gradient(to bottom, #0a0a0a, #171717);
+  color: #f5e6d3;
+}
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background-color: rgba(0, 0, 0, 0.8);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.3);
+  z-index: 50;
+}
+
+.top-bar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 16px;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-to-menu-btn {
+  background: none;
+  border: none;
+  padding: 8px;
+  color: #f59e0b;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.back-to-menu-btn:active {
+  opacity: 1;
+  transform: scale(0.95);
+}
+
+.back-icon-img { width: 20px; height: 20px; }
+
+.location-text {
+  font-size: 12px;
+  color: rgba(245, 158, 11, 0.5);
+}
+
+.status-text {
+  font-size: 12px;
+  color: rgba(245, 158, 11, 0.5);
+}
+
+/* 视图切换（固定在顶部栏下方） */
+.view-toggle {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.85);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.3);
+  z-index: 40;
+  /* 总高度约为 16px (padding-top) + 8px (button padding-top) + 14px (font-size) + 8px (button padding-bottom) + 4px (container padding) + 16px (padding-bottom) = 66px */
+}
+
+.main-content {
+  height: calc(100vh - 56px - 66px); /* 减去顶部栏(56px)和视图切换的高度(约66px) */
+  overflow-y: auto;
+  margin-top: 122px; /* 56px (top-bar) + 66px (view-toggle) */
+}
+
+.toggle-container {
+  display: flex;
+  background-color: rgba(38, 38, 38, 0.5);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.toggle-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: rgba(245, 158, 11, 0.7);
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.toggle-item-active {
+  background-color: rgba(217, 119, 6, 0.3);
+  color: #f59e0b;
+}
+
+.list-view {
+  height: 100%;
+  overflow-y: auto;
+}
+
+.list-content {
+  padding: 16px;
+}
+
+.list-hint {
+  display: block;
+  color: rgba(245, 158, 11, 0.5);
+  font-size: 14px;
+  margin-bottom: 16px;
+  padding: 0 8px;
+}
+
+.characters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.character-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: rgba(38, 38, 38, 0.3);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.character-item:active {
+  transform: scale(0.98);
+  border-color: rgba(217, 119, 6, 0.4);
+  background-color: rgba(38, 38, 38, 0.5);
+}
+
+.character-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(217, 119, 6, 0.5);
+  flex-shrink: 0;
+}
+
+.character-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.character-name {
+  display: block;
+  color: #f59e0b;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.character-role {
+  display: block;
+  color: rgba(245, 158, 11, 0.7);
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.character-description {
+  display: block;
+  color: rgba(245, 158, 11, 0.5);
+  font-size: 12px;
+}
+
+.character-arrow {
+  flex-shrink: 0;
+  color: rgba(245, 158, 11, 0.5);
+}
+
+.arrow-text {
+  font-size: 18px;
+}
+
+.map-view {
+  height: 100%;
+  overflow-y: auto;
+}
+
+.map-content {
+  padding: 16px;
+}
+
+.map-hint {
+  display: block;
+  color: rgba(245, 158, 11, 0.5);
+  font-size: 14px;
+  margin-bottom: 16px;
+  padding: 0 8px;
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: rgba(38, 38, 38, 0.5);
+  border: 2px solid rgba(217, 119, 6, 0.3);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.character-on-map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.character-on-map:active {
+  transform: scale(0.95);
+}
+
+.map-character-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid rgba(217, 119, 6, 0.5);
+}
+
+.map-character-name {
+  color: #f59e0b;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: rgba(38, 38, 38, 0.95);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  border-radius: 12px;
+  margin: 20px;
+  max-width: 400px;
+  width: calc(100% - 40px);
+}
+
+.modal-header {
+  padding: 20px 20px 0;
+  border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.modal-title {
+  display: block;
+  color: #f59e0b;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.modal-subtitle {
+  display: block;
+  color: rgba(245, 158, 11, 0.7);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.modal-actions {
+  padding: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.modal-btn-cancel {
+  background-color: rgba(38, 38, 38, 0.3);
+  color: #f5e6d3;
+  border: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.modal-btn-cancel:active {
+  background-color: rgba(38, 38, 38, 0.5);
+  border-color: rgba(217, 119, 6, 0.4);
+}
+
+.modal-btn-confirm {
+  background-color: rgba(217, 119, 6, 0.4);
+  color: #f5e6d3;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.modal-btn-confirm:active {
+  background-color: rgba(217, 119, 6, 0.6);
+  border-color: rgba(217, 119, 6, 0.5);
+}

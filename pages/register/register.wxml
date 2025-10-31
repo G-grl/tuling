@@ -1,0 +1,114 @@
+<!-- 注册页面界面 -->
+<view class="register-container">
+  <!-- 背景图案 -->
+  <view class="background-pattern"></view>
+  
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- 返回按钮 -->
+    <button class="back-btn" bindtap="onBackToHome">
+      <image class="back-icon-img" src="/images/back.png" mode="widthFix" />
+      <text class="back-text">返回</text>
+    </button>
+
+    <!-- 表单容器 -->
+    <view class="form-container">
+      <!-- 标题区域 -->
+      <view class="form-header">
+        <text class="form-title">创建新账户</text>
+        <text class="form-subtitle">注册开始你的推理之旅</text>
+      </view>
+
+      <!-- 注册表单 -->
+      <form bindsubmit="onSubmit">
+        <!-- 用户名输入 -->
+        <view class="input-group">
+          <text class="input-label">用户名</text>
+          <view class="input-wrapper">
+            <text class="input-icon">👤</text>
+            <input 
+              class="form-input"
+              type="text"
+              placeholder="输入用户名"
+              value="{{username}}"
+              bindinput="onUsernameInput"
+              confirm-type="next"
+            />
+          </view>
+        </view>
+
+        <!-- 邮箱输入 -->
+        <view class="input-group">
+          <text class="input-label">邮箱</text>
+          <view class="input-wrapper">
+            <text class="input-icon">📧</text>
+            <input 
+              class="form-input"
+              type="text"
+              placeholder="输入邮箱地址"
+              value="{{email}}"
+              bindinput="onEmailInput"
+              confirm-type="next"
+            />
+          </view>
+        </view>
+
+        <!-- 密码输入 -->
+        <view class="input-group">
+          <text class="input-label">密码</text>
+          <view class="input-wrapper">
+            <text class="input-icon">🔒</text>
+            <input 
+              class="form-input"
+              type="{{showPassword ? 'text' : 'password'}}"
+              placeholder="输入密码"
+              value="{{password}}"
+              bindinput="onPasswordInput"
+              confirm-type="next"
+            />
+            <button 
+              class="password-toggle"
+              type="button"
+              bindtap="onTogglePassword"
+            >
+              <text class="toggle-icon">{{showPassword ? '👁️' : '👁️‍🗨️'}}</text>
+            </button>
+          </view>
+        </view>
+
+        <!-- 确认密码输入 -->
+        <view class="input-group">
+          <text class="input-label">确认密码</text>
+          <view class="input-wrapper">
+            <text class="input-icon">🔒</text>
+            <input 
+              class="form-input"
+              type="{{showPassword ? 'text' : 'password'}}"
+              placeholder="再次输入密码"
+              value="{{confirmPassword}}"
+              bindinput="onConfirmPasswordInput"
+              confirm-type="done"
+            />
+          </view>
+        </view>
+
+        <!-- 提交按钮 -->
+        <button 
+          class="submit-btn"
+          form-type="submit"
+          disabled="{{isLoading}}"
+        >
+          <text class="submit-text">{{isLoading ? '注册中...' : '注册'}}</text>
+        </button>
+
+        <!-- 切换登录 -->
+        <view class="switch-auth">
+          <text class="switch-text">已有账户？</text>
+          <button class="switch-btn" bindtap="onNavigateToLogin">
+            <text class="switch-link">立即登录</text>
+          </button>
+        </view>
+      </form>
+    </view>
+  </view>
+</view>

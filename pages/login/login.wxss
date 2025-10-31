@@ -1,0 +1,238 @@
+/* 登录页面样式 */
+.login-container {
+  height: 100vh;
+  background: linear-gradient(to bottom, #0a0a0a, #171717, #0a0a0a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 背景图案 */
+.background-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.05;
+  background-image: 
+    repeating-linear-gradient(0deg, #d97706 0px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg, #d97706 0px, transparent 1px, transparent 40px);
+}
+
+/* 主要内容区域 */
+.main-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 600rpx;
+  margin: 0 auto;
+  padding: 0 48rpx;
+}
+
+/* 返回按钮 */
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  color: #f59e0b;
+  font-size: 32rpx;
+  opacity: 0.7;
+  margin-bottom: 64rpx;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.back-btn:active {
+  opacity: 1;
+}
+
+.back-icon-img { width: 24px; height: 24px; }
+
+.back-text {
+  font-size: 32rpx;
+}
+
+/* 表单容器 */
+.form-container {
+  background-color: rgba(38, 38, 38, 0.5);
+  border: 4rpx solid rgba(217, 119, 6, 0.3);
+  border-radius: 16rpx;
+  padding: 64rpx;
+  backdrop-filter: blur(8rpx);
+}
+
+/* 表单标题 */
+.form-header {
+  text-align: center;
+  margin-bottom: 64rpx;
+}
+
+.form-title {
+  color: #fbbf24;
+  font-size: 48rpx;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.form-subtitle {
+  color: #f59e0b;
+  font-size: 28rpx;
+  opacity: 0.5;
+  display: block;
+}
+
+/* 输入组 */
+.input-group {
+  margin-bottom: 48rpx;
+}
+
+.input-label {
+  color: #fbbf24;
+  font-size: 32rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 24rpx;
+  font-size: 40rpx;
+  color: #f59e0b;
+  opacity: 0.5;
+  z-index: 2;
+}
+
+.form-input {
+  width: 100%;
+  padding: 24rpx 24rpx 24rpx 80rpx;
+  background-color: rgba(23, 23, 23, 0.5);
+  border: 2rpx solid rgba(217, 119, 6, 0.3);
+  border-radius: 12rpx;
+  color: #f3f4f6;
+  font-size: 32rpx;
+}
+
+.form-input:focus {
+  border-color: rgba(180, 83, 9, 0.5);
+  outline: none;
+}
+
+/* 密码切换按钮 */
+.password-toggle {
+  position: absolute;
+  right: 24rpx;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #f59e0b;
+  opacity: 0.5;
+}
+
+.password-toggle:active {
+  opacity: 1;
+}
+
+.toggle-icon {
+  font-size: 40rpx;
+}
+
+/* 提交按钮 */
+.submit-btn {
+  width: 100%;
+  padding: 24rpx;
+  background-color: rgba(180, 83, 9, 0.4);
+  border: 2rpx solid rgba(217, 119, 6, 0.5);
+  border-radius: 12rpx;
+  color: #fef3c7;
+  font-size: 32rpx;
+  margin-bottom: 48rpx;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:active {
+  background-color: rgba(180, 83, 9, 0.6);
+}
+
+.submit-btn[disabled] {
+  opacity: 0.6;
+}
+
+.submit-text {
+  font-size: 32rpx;
+}
+
+/* 切换认证类型 */
+.switch-auth {
+  text-align: center;
+}
+
+.switch-text {
+  color: #f59e0b;
+  font-size: 28rpx;
+  opacity: 0.5;
+}
+
+.switch-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 16rpx;
+}
+
+.switch-link {
+  color: #fbbf24;
+  font-size: 28rpx;
+}
+
+.switch-btn:active .switch-link {
+  opacity: 0.8;
+}
+
+/* 其它登录方式容器（与整体风格保持一致） */
+.alt-auth {
+  margin-bottom: 48rpx;
+}
+
+/* 微信登录按钮：延续提交按钮的风格，但视觉上略有区分 */
+.wx-login-btn {
+  width: 100%;
+  padding: 24rpx;
+  background-color: rgba(38, 38, 38, 0.5);
+  border: 2rpx solid rgba(217, 119, 6, 0.5);
+  border-radius: 12rpx;
+  color: #fef3c7;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.wx-login-btn:active {
+  background-color: rgba(55, 55, 55, 0.6);
+}
+
+.wx-login-btn[disabled] {
+  opacity: 0.6;
+}
+
+.wx-login-icon {
+  font-size: 36rpx;
+  color: #22c55e; /* 微信绿色点缀 */
+}
+
+.wx-login-text {
+  font-size: 32rpx;
+}

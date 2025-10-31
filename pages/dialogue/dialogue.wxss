@@ -1,0 +1,777 @@
+/* 对话页面样式 */
+.page {
+  height: 100vh;
+  background: linear-gradient(to bottom, #0a0a0a, #171717);
+  color: #f5e6d3;
+}
+
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background-color: rgba(0, 0, 0, 0.8);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.3);
+  z-index: 50;
+}
+
+.top-bar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 16px;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-btn {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: none;
+  border: none;
+  color: rgba(245, 158, 11, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.back-btn:active {
+  background-color: rgba(217, 119, 6, 0.2);
+}
+
+/* 返回图标尺寸与居中 */
+.back-icon-img {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.back-arrow {
+  font-size: 18px;
+}
+
+.location-text {
+  font-size: 12px;
+  color: rgba(245, 158, 11, 0.5);
+}
+
+.character-info {
+  font-size: 14px;
+  color: #f59e0b;
+}
+
+.character-name {
+  color: #f59e0b;
+}
+
+.status-text {
+  font-size: 12px;
+  color: rgba(245, 158, 11, 0.5);
+}
+
+/* 人物立绘区域样式 - 固定在界面上 */
+.character-illustration {
+  position: fixed;
+  top: 56px; /* 位于顶部导航栏下方 */
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.9));
+  min-height: 280px; /* 增加高度以容纳显示器底座 */
+  z-index: 40; /* 确保在导航栏下方但在消息区域上方 */
+  overflow: hidden; /* 防止内容溢出 */
+}
+
+/* 显示器容器 */
+.monitor-container {
+  width: 100%;
+  max-width: calc(100% - 32px); /* 确保不超出父容器的 padding */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin: 0 auto;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* 显示器主体 */
+.monitor-body {
+  width: 100%;
+  position: relative;
+  perspective: 1000px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden; /* 防止内容溢出 */
+}
+
+/* 显示器正面边框（bezel） */
+.monitor-bezel {
+  width: 100%;
+  padding: 16px 14px 12px 14px;
+  background: linear-gradient(180deg, 
+    rgba(45, 45, 45, 0.98) 0%,
+    rgba(35, 35, 35, 0.98) 50%,
+    rgba(30, 30, 30, 0.98) 100%
+  );
+  border: 3px solid rgba(20, 20, 20, 0.9);
+  border-radius: 12px 12px 8px 8px;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.8),
+    inset 0 2px 4px rgba(255, 255, 255, 0.05),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden; /* 防止内容溢出 */
+}
+
+/* 显示器背面厚度 */
+.monitor-back {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(-20px);
+  width: calc(100% + 12px); /* 减小宽度，避免超出 */
+  max-width: calc(100% + 12px); /* 限制最大宽度 */
+  height: calc(100% - 4px);
+  background: linear-gradient(180deg, 
+    rgba(25, 25, 25, 0.95) 0%,
+    rgba(15, 15, 15, 0.95) 100%
+  );
+  border-radius: 12px 12px 8px 8px;
+  z-index: -1;
+  box-shadow: 
+    0 12px 32px rgba(0, 0, 0, 0.9),
+    inset 0 0 20px rgba(0, 0, 0, 0.6);
+  box-sizing: border-box;
+  overflow: hidden; /* 防止超出 */
+}
+
+/* 显示器屏幕区域 */
+.monitor-screen {
+  width: 100%;
+  background: linear-gradient(180deg, 
+    rgba(5, 5, 5, 0.98) 0%,
+    rgba(0, 0, 0, 0.98) 50%,
+    rgba(5, 5, 5, 0.98) 100%
+  );
+  border: 2px solid rgba(0, 0, 0, 0.9);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 
+    inset 0 0 30px rgba(0, 0, 0, 0.95),
+    inset 0 0 60px rgba(217, 119, 6, 0.15),
+    0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* 屏幕内框 */
+.screen-inner {
+  width: 100%;
+  height: 200px;
+  background-color: rgba(10, 10, 10, 0.98);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 屏幕发光效果 */
+.screen-inner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(217, 119, 6, 0.08) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(217, 119, 6, 0.08) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 显示器品牌标识区域 */
+.monitor-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 0;
+  position: relative;
+}
+
+/* 电源指示灯 */
+.power-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(217, 119, 6, 0.8);
+  box-shadow: 
+    0 0 8px rgba(217, 119, 6, 0.6),
+    inset 0 0 4px rgba(255, 255, 255, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.8;
+    box-shadow: 0 0 8px rgba(217, 119, 6, 0.6);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(217, 119, 6, 0.9);
+  }
+}
+
+/* 品牌文字 */
+.brand-text {
+  color: rgba(217, 119, 6, 0.6);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* 显示器底座容器 */
+.monitor-stand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: -2px;
+}
+
+/* 显示器支架颈部 */
+.stand-neck {
+  width: 60px;
+  height: 20px;
+  background: linear-gradient(180deg,
+    rgba(40, 40, 40, 0.95) 0%,
+    rgba(30, 30, 30, 0.95) 100%
+  );
+  border: 2px solid rgba(20, 20, 20, 0.9);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.8),
+    inset 0 2px 4px rgba(255, 255, 255, 0.03);
+  position: relative;
+}
+
+/* 底座 */
+.stand-base {
+  width: 120px;
+  height: 12px;
+  background: linear-gradient(180deg,
+    rgba(45, 45, 45, 0.95) 0%,
+    rgba(25, 25, 25, 0.95) 100%
+  );
+  border: 2px solid rgba(20, 20, 20, 0.9);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.9),
+    inset 0 2px 4px rgba(255, 255, 255, 0.05);
+  margin-top: -2px;
+}
+
+/* 立绘占位符样式 */
+.placeholder-illustration {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(30, 30, 30, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px dashed rgba(217, 119, 6, 0.5);
+}
+
+.placeholder-text {
+  color: rgba(217, 119, 6, 0.8);
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.character-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.messages-area {
+  position: relative;
+  top: 336px; /* 顶部栏高度(56px) + 立绘区域高度(280px) */
+  height: calc(100vh - 336px - 72px); /* 总高度减去顶部区域和底部输入区域 */
+  overflow-y: auto;
+  z-index: 30;
+}
+
+.messages-container {
+  padding: 16px;
+}
+
+.message-item {
+  margin-bottom: 16px;
+}
+
+.message-system {
+  display: flex;
+  justify-content: center;
+}
+
+.system-message {
+  background-color: rgba(217, 119, 6, 0.1);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  border-radius: 8px;
+  padding: 8px 16px;
+  text-align: center;
+  max-width: 384px;
+}
+
+.system-text {
+  font-size: 12px;
+  color: #f59e0b;
+}
+
+.message-ai {
+  display: flex;
+  gap: 12px;
+}
+
+.ai-message-container {
+  display: flex;
+  gap: 12px;
+}
+
+.ai-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(217, 119, 6, 0.5);
+  flex-shrink: 0;
+}
+
+.ai-message-content {
+  flex: 1;
+}
+
+.ai-name {
+  display: block;
+  font-size: 12px;
+  color: #f59e0b;
+  margin-bottom: 4px;
+}
+
+.ai-message-bubble {
+  background-color: rgba(38, 38, 38, 0.5);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  border-radius: 16px;
+  border-top-left-radius: 4px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.ai-text {
+  color: #f59e0b;
+}
+
+/* AI 语音控制 */
+.ai-voice-row { display: flex; align-items: center; gap: 8px; }
+.ai-voice-control {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ai-voice-play {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  background-color: rgba(38, 38, 38, 0.3);
+  color: #f59e0b;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  text-align: center;
+}
+.ai-voice-playing {
+  background-color: rgba(217, 119, 6, 0.25);
+}
+.ai-voice-progress {
+  flex: 1;
+  height: 6px;
+  background: #2a2a2a;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 119, 6, 0.2);
+}
+.ai-voice-progress-inner {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(217,119,6,0.6), rgba(245,158,11,0.9));
+  transition: width 0.1s linear;
+}
+.ai-waiting { color: rgba(255,255,255,0.6); font-size: 12px; padding: 6px 8px; }
+
+.toggle-text-btn {
+  margin-top: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #92400e;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 6px;
+}
+.toggle-text-btn[disabled] { opacity: 0.6; }
+
+.ai-voice-time {
+  color: rgba(245, 158, 11, 0.8);
+  font-size: 12px;
+  min-width: 36px;
+  text-align: right;
+}
+
+.message-player {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.player-message-container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.player-message-bubble {
+  background-color: rgba(217, 119, 6, 0.2);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  border-radius: 16px;
+  border-top-right-radius: 4px;
+  padding: 12px 16px;
+  max-width: 256px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 语音气泡样式 */
+.voice-bubble {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.voice-play {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  background-color: rgba(38, 38, 38, 0.3);
+  color: #f59e0b;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  text-align: center;
+}
+
+.voice-playing {
+  background-color: rgba(217, 119, 6, 0.25);
+  box-shadow: 0 0 8px rgba(217, 119, 6, 0.4);
+}
+
+.voice-duration {
+  color: #f59e0b;
+  font-size: 12px;
+}
+
+.player-text {
+  color: #f59e0b;
+}
+
+.input-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px;
+  background-color: rgba(0, 0, 0, 0.9);
+  border-top: 1px solid rgba(217, 119, 6, 0.3);
+  z-index: 50; /* 确保在所有内容上方 */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tone-menu {
+  background-color: rgba(38, 38, 38, 0.9);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.tone-options {
+  display: flex;
+  padding: 8px 16px;
+  gap: 8px;
+}
+
+.tone-option {
+  padding: 6px 12px;
+  border-radius: 16px;
+  background-color: rgba(38, 38, 38, 0.3);
+  color: rgba(245, 158, 11, 0.7);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.tone-option-selected {
+  background-color: rgba(217, 119, 6, 0.3);
+  color: #f59e0b;
+}
+
+.tone-text {
+  font-size: 12px;
+}
+
+.input-container {
+  padding: 12px 16px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tone-btn {
+  padding: 8px 12px;
+  background-color: rgba(38, 38, 38, 0.3);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  border-radius: 8px;
+  color: rgba(245, 158, 11, 0.7);
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.tone-btn-selected {
+  background-color: rgba(217, 119, 6, 0.3);
+  border-color: rgba(217, 119, 6, 0.5);
+  color: #f59e0b;
+}
+
+.tone-btn-text {
+  font-size: 12px;
+}
+
+.message-input {
+  flex: 1;
+  padding: 12px 16px;
+  background-color: rgba(38, 38, 38, 0.3);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  border-radius: 8px;
+  color: #f5e6d3;
+  font-size: 16px;
+}
+
+.message-input:focus {
+  border-color: rgba(217, 119, 6, 0.5);
+  background-color: rgba(38, 38, 38, 0.5);
+}
+
+.send-btn, .voice-btn, .phone-btn {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(38, 38, 38, 0.3);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  border-radius: 50%;
+  color: rgba(245, 158, 11, 0.5);
+  font-size: 22px;
+  transition: all 0.2s ease;
+}
+
+/* 图标按钮内容居中 */
+.voice-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.voice-btn-active{
+  box-shadow: 0 0 0 3px rgba(217,119,6,0.25);
+  background-color: rgba(217, 119, 6, 0.35);
+  border-color: rgba(217, 119, 6, 0.5);
+}
+
+/* 语音模式激活状态 */
+.voice-mode-active {
+  background-color: rgba(217, 119, 6, 0.4);
+  border-color: rgba(217, 119, 6, 0.5);
+  box-shadow: 0 0 0 3px rgba(217,119,6,0.25);
+}
+
+/* 长按录音按钮样式 */
+.record-btn {
+  flex: 1;
+  min-width: 200px;
+  height: 48px;
+  background-color: rgba(38, 38, 38, 0.3);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  border-radius: 24px;
+  color: #f59e0b;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  margin: 0 40px;
+}
+
+/* 录音中状态 */
+.record-btn-active {
+  background-color: rgba(217, 119, 6, 0.4);
+  border-color: rgba(217, 119, 6, 0.5);
+  box-shadow: 0 0 0 3px rgba(217,119,6,0.25);
+}
+
+/* 占位按钮，保持布局对称 */
+.placeholder-btn {
+  width: 0;
+  height: 48px;
+  opacity: 0; /* 完全透明，仅占据空间 */
+}
+
+/* 照片图标尺寸 */
+.icon-photo {
+  width: 32px;
+  height: 32px;
+}
+
+.send-btn-active {
+  background-color: rgba(217, 119, 6, 0.4);
+  border-color: rgba(217, 119, 6, 0.3);
+  color: #f59e0b;
+}
+
+.send-btn:disabled {
+  opacity: 0.5;
+}
+
+/* 发送按钮内容居中与图标尺寸 */
+.send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.send-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.send-text {
+  font-size: 18px;
+}
+
+.empty-state {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-content {
+  text-align: center;
+}
+
+.empty-text {
+  color: rgba(245, 158, 11, 0.7);
+}
+
+/* 完整故事叠层与内容样式
+   - story-overlay: 全屏遮罩（避开顶部栏与输入栏）
+   - story-modal: 居中容器
+   - story-header: 标题与关闭按钮
+   - story-content/story-text: 文本滚动区域
+*/
+.story-overlay {
+  position: fixed;
+  top: 56px; /* 避开顶部栏高度 */
+  left: 0;
+  right: 0;
+  bottom: 72px; /* 避开输入栏高度（同步按钮变大） */
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-modal {
+  width: 90%;
+  max-width: 600px;
+  max-height: 70%;
+  background-color: rgba(38, 38, 38, 0.9);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.story-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.story-title {
+  color: #f59e0b;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.story-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgba(38, 38, 38, 0.3);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  color: #f59e0b;
+  font-size: 16px;
+  line-height: 26px;
+  text-align: center;
+}
+
+.story-content {
+  max-height: calc(70% - 52px);
+  padding: 16px;
+}
+
+.story-text {
+  white-space: pre-wrap;
+  color: #f5e6d3;
+  font-size: 14px;
+  line-height: 1.6;
+}

@@ -1,0 +1,122 @@
+<!-- 推理页面 -->
+<view class="page">
+  <!-- 顶部导航栏 -->
+  <view class="top-bar">
+    <view class="top-bar-content">
+      <view class="top-bar-left">
+        <button class="back-to-menu-btn" bindtap="onBackToMenu">
+          <image class="back-icon-img" src="/images/back.png" mode="widthFix" />
+        </button>
+        <view>
+          <text class="location-text">避难所 - 最终推理</text>
+          <text class="page-title">\n指控与真相</text>
+        </view>
+      </view>
+      <view class="top-bar-right">
+        <text class="status-text">稳定</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主内容区域 -->
+  <scroll-view class="main-content" scroll-y="true">
+    <view class="deduction-container">
+      
+      <!-- 步骤1：选择证物 -->
+      <view class="deduction-section">
+        <view class="section-header">
+          <text class="section-title">步骤1：选择关键证物</text>
+          <text class="section-subtitle">选择你认为最重要的证据</text>
+        </view>
+        
+        <view class="evidence-selection">
+          <view 
+            wx:for="{{evidence}}" 
+            wx:key="id"
+            class="evidence-item {{item.isSelected ? 'evidence-item-selected' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="selectEvidence"
+          >
+            <view class="evidence-checkbox">
+              <view wx:if="{{item.isSelected}}" class="checkbox-checked">
+                <text class="checkbox-text">✓</text>
+              </view>
+            </view>
+            
+            <image 
+              src="{{item.image}}" 
+              class="evidence-thumbnail"
+              mode="aspectFill"
+            />
+            
+            <view class="evidence-details">
+              <text class="evidence-name">{{item.name}}</text>
+              <text class="evidence-type">{{item.typeLabel}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 步骤2：选择嫌疑人 -->
+      <view class="deduction-section">
+        <view class="section-header">
+          <text class="section-title">步骤2：选择嫌疑人</text>
+          <text class="section-subtitle">你认为谁是凶手？</text>
+        </view>
+        
+        <view class="suspect-selection">
+          <view 
+            wx:for="{{characters}}" 
+            wx:key="id"
+            class="suspect-item {{selectedSuspect === item.id ? 'suspect-item-selected' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="selectSuspect"
+          >
+            <image 
+              src="{{item.avatar}}" 
+              class="suspect-avatar"
+              mode="aspectFill"
+            />
+            <view class="suspect-info">
+              <text class="suspect-name">{{item.name}}</text>
+              <text class="suspect-role">{{item.role}}</text>
+            </view>
+            <view wx:if="{{selectedSuspect === item.id}}" class="suspect-selected">
+              <text class="selected-text">✓</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 步骤3：推理过程 -->
+      <view class="deduction-section">
+        <view class="section-header">
+          <text class="section-title">步骤3：推理过程</text>
+          <text class="section-subtitle">解释你的推理逻辑</text>
+        </view>
+        
+        <view class="reasoning-input">
+          <textarea 
+            class="reasoning-textarea"
+            placeholder="请详细描述你的推理过程..."
+            value="{{reasoning}}"
+            bindinput="onReasoningInput"
+            maxlength="500"
+          ></textarea>
+          <text class="char-count">{{reasoning.length}}/500</text>
+        </view>
+      </view>
+
+      <!-- 提交按钮 -->
+      <view class="submit-section">
+        <button 
+          class="submit-btn {{canSubmit ? 'submit-btn-active' : 'submit-btn-disabled'}}"
+          bindtap="submitAccusation"
+          disabled="{{!canSubmit}}"
+        >
+          <text class="submit-text">提交最终指控</text>
+        </button>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,161 @@
+<!-- 档案页面 -->
+<view class="page">
+  <!-- 顶部导航栏 -->
+  <view class="top-bar">
+    <view class="top-bar-content">
+      <view class="top-bar-left">
+        <view>
+          <text class="location-text">遗产迷雾 - 角色档案</text>
+          <text class="page-title">选择角色查看详细档案</text>
+        </view>
+      </view>
+      <view class="top-bar-right">
+        <text class="status-text">稳定</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主内容区域 -->
+  <view class="main-content">
+    <!-- 搜索栏 -->
+    <view class="search-section">
+      <view class="search-container">
+        <input 
+          class="search-input"
+          placeholder="搜索角色..."
+          value="{{searchQuery}}"
+          bindinput="onSearchInput"
+        />
+      </view>
+    </view>
+
+    <!-- 角色列表 -->
+    <scroll-view class="characters-list" scroll-y="true">
+      <view class="characters-grid">
+        <view 
+          wx:for="{{filteredCharacters}}" 
+          wx:key="id"
+          class="character-card"
+          data-id="{{item.id}}"
+          bindtap="selectCharacter"
+        >
+          <!-- 角色头像 -->
+          <view class="character-avatar-container" data-id="{{item.id}}" bindtap="selectCharacter">
+            <image 
+              src="{{item.avatar}}" 
+              class="character-avatar"
+              mode="aspectFill"
+            />
+            <view wx:if="{{item.hasUnread}}" class="unread-badge">
+              <text class="unread-text">新</text>
+            </view>
+          </view>
+
+          <!-- 角色信息 -->
+          <view class="character-info" data-id="{{item.id}}" bindtap="selectCharacter">
+            <view class="character-header">
+              <text class="character-name">{{item.name}}</text>
+              <view class="trust-badge" style="background-color: {{item.trustColor}}20; color: {{item.trustColor}};">
+                <text class="trust-text">{{item.trustLabel}}</text>
+              </view>
+            </view>
+            
+            <text class="character-role">{{item.role}}</text>
+            <text class="character-location">{{item.locationName}}</text>
+            
+            <view class="trust-bar">
+              <view class="trust-bar-bg">
+                <view 
+                  class="trust-bar-fill" 
+                  style="width: {{item.trust}}%; background-color: {{item.trustColor}};"
+                ></view>  
+              </view>
+              <text class="trust-value">{{item.trust}}%</text>
+            </view>
+          </view>
+
+          <!-- 箭头 -->
+          <view class="character-arrow" data-id="{{item.id}}" bindtap="selectCharacter">
+            <text class="arrow-text">›</text>
+          </view>
+        </view>
+
+        <!-- 空状态 -->
+        <view wx:if="{{filteredCharacters.length === 0}}" class="empty-state">
+          <text class="empty-text">没有找到相关角色</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 角色详情弹窗 -->
+  <view wx:if="{{showDetail}}" class="modal-overlay" bindtap="closeDetail">
+    <view class="modal-content" catchtap="">
+      <!-- 详情头部 -->
+      <view class="detail-header">
+        <view class="detail-title-row">
+          <text class="detail-title">{{selectedCharacter.name}}</text>
+          <button class="close-btn" bindtap="closeDetail">
+            <image class="close-icon" src="/images/close.png" mode="widthFix" />
+          </button>
+        </view>
+      </view>
+
+      <!-- 详情内容（重构为截图布局） -->
+      <scroll-view class="detail-content" scroll-y="true">
+        <!-- 顶部紧凑头部：头像+名字+职业+年龄胶囊 -->
+        <view class="detail-compact">
+          <image src="{{selectedCharacter.avatar}}" class="compact-avatar" mode="aspectFill" />
+          <view class="compact-meta">
+            <text class="compact-name">{{selectedCharacter.name}}</text>
+            <text class="compact-role">{{selectedCharacter.role}}</text>
+          </view>
+        </view>
+
+        <!-- 简短描述 -->
+        <view class="compact-desc">
+          <text class="compact-desc-text">{{selectedCharacter.description}}</text>
+        </view>
+
+        <!-- 我所知道的 -->
+        <view wx:if="{{characterKnowledge.length > 0}}" class="knowledge-section">
+          <text class="section-title">我所知道的</text>
+          <view class="knowledge-list">
+            <view wx:for="{{characterKnowledge}}" wx:key="index" class="knowledge-card">
+              <text class="knowledge-text">{{item}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 关系网络（中心人物 + 节点） -->
+        <view wx:if="{{characterRelationships.length > 0}}" class="network-section">
+          <text class="section-title">关系网络</text>
+          <view class="network-card">
+            <view class="network-center">
+              <image src="{{selectedCharacter.avatar}}" class="network-center-avatar" mode="aspectFill" />
+              <text class="network-center-name">{{selectedCharacter.name}}</text>
+            </view>
+            <view class="network-grid">
+              <view wx:for="{{characterRelationships}}" wx:key="index" class="network-node">
+                <image src="{{item.targetAvatar}}" class="network-node-avatar" mode="aspectFill" />
+                <text class="network-node-name">{{item.targetName}}</text>
+                <view class="network-chip"><text class="network-chip-text">{{item.type}}</text></view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 底部留白：避免内容被固定按钮遮挡 -->
+        <view class="content-bottom-spacer"></view>
+      </scroll-view>
+
+      <!-- 底部行动按钮 -->
+      <view class="cta-bar">
+        <button class="cta-btn" bindtap="startDialogue">
+          <text class="cta-icon">💬</text>
+          <text class="cta-text">与 {{selectedCharacter.name}} 对话</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

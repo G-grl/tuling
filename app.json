@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/game-menu/game-menu",
+    "pages/map/map",
+    "pages/dialogue/dialogue", 
+    "pages/evidence/evidence",
+    "pages/profiles/profiles"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0a0a0a",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0a0a0a",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#d97706",
+    "selectedColor": "#f59e0b",
+    "backgroundColor": "#0a0a0a",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/map/map",
+        "text": "地图",
+        "iconPath": "images/map.png",
+        "selectedIconPath": "images/map-active.png"
+      },
+      {
+        "pagePath": "pages/dialogue/dialogue",
+        "text": "对话",
+        "iconPath": "images/dialogue.png", 
+        "selectedIconPath": "images/dialogue-active.png"
+      },
+      {
+        "pagePath": "pages/evidence/evidence",
+        "text": "证物",
+        "iconPath": "images/evidence.png",
+        "selectedIconPath": "images/evidence-active.png"
+      },
+      {
+        "pagePath": "pages/profiles/profiles",
+        "text": "档案",
+        "iconPath": "images/profiles.png",
+        "selectedIconPath": "images/profiles-active.png"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "debug": true,
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,121 @@
+<!-- 游戏菜单页面界面 -->
+<view class="game-menu-container">
+  <!-- 背景图 -->
+  <image class="background-image" src="/images/background.png" mode="aspectFill"></image>
+  <!-- 背景图案 -->
+  <view class="background-pattern"></view>
+
+  <!-- 头部区域（固定在偏上） -->
+  <view wx:if="{{!introDialogVisible}}" class="header-section">
+    <view class="user-info">
+      <text class="welcome-text">欢迎你，律师{{username}}</text>
+      <text class="user-type">{{isGuest ? '访客模式' : '正式用户'}}</text>
+    </view>
+    <button class="logout-btn" bindtap="onLogout">
+      <image class="logout-img" src="/images/out.png" mode="widthFix" />
+      <text class="logout-text">登出</text>
+    </button>
+  </view>
+
+  <!-- 操作按钮（固定在偏下） -->
+  <view wx:if="{{!introDialogVisible}}" class="action-buttons">
+    <button class="primary-btn" bindtap="onQuickContinue">继续调查</button>
+    <button class="secondary-btn" bindtap="onStartNewGame">开启新调查</button>
+  </view>
+
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- 剧本简介弹窗 -->
+    <view wx:if="{{introDialogVisible}}" class="delete-dialog">
+      <view class="dialog-overlay" bindtap="onHideIntroDialog"></view>
+      <view class="dialog-content" style="max-height:70vh;overflow:auto;">
+        <view class="dialog-header">
+          <text class="dialog-title">{{introTitle || '剧本简介'}}</text>
+          <text class="dialog-description">{{introText}}</text>
+        </view>
+        <view class="dialog-actions">
+          <button class="dialog-confirm" bindtap="onHideIntroDialog">
+            <text class="confirm-text">开始调查</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 存档列表（按需隐藏，仍保留代码以备开发使用） -->
+    <view class="saves-section" wx:if="{{false}}">
+      <view class="saves-header">
+        <text class="saves-icon">💾</text>
+        <text class="saves-title">存档列表</text>
+        <view class="saves-divider"></view>
+      </view>
+
+      <!-- 存档列表内容 -->
+      <view class="saves-list">
+        <block wx:if="{{saves.length === 0}}">
+          <view class="empty-saves">
+            <text class="empty-icon">📁</text>
+            <text class="empty-text">暂无存档</text>
+            <text class="empty-note">开始新游戏后会自动创建存档</text>
+          </view>
+        </block>
+        
+        <block wx:else>
+          <view 
+            class="save-item" 
+            wx:for="{{saves}}" 
+            wx:key="id"
+          >
+            <view class="save-info">
+              <view class="save-header">
+                <text class="save-name">{{item.saveName}}</text>
+                <view class="progress-badge">
+                  <text class="progress-text">进度 {{item.progress}}%</text>
+                </view>
+              </view>
+              <view class="save-meta">
+                <text class="save-time">最后游玩：{{item.lastPlayed}}</text>
+              </view>
+            </view>
+            
+            <view class="save-actions">
+              <button 
+                class="continue-btn" 
+                data-save-id="{{item.id}}"
+                bindtap="onContinueGame"
+              >
+                <text class="continue-icon">▶</text>
+                <text class="continue-text">继续</text>
+              </button>
+              <button 
+                class="delete-btn" 
+                data-save-id="{{item.id}}"
+                bindtap="onShowDeleteDialog"
+              >
+                <text class="delete-icon">🗑️</text>
+              </button>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 删除确认对话框 -->
+  <view class="delete-dialog" wx:if="{{showDeleteDialog}}">
+    <view class="dialog-overlay" bindtap="onHideDeleteDialog"></view>
+    <view class="dialog-content">
+      <view class="dialog-header">
+        <text class="dialog-title">删除存档</text>
+        <text class="dialog-description">确定要删除这个存档吗？此操作无法撤销。</text>
+      </view>
+      <view class="dialog-actions">
+        <button class="dialog-cancel" bindtap="onHideDeleteDialog">
+          <text class="cancel-text">取消</text>
+        </button>
+        <button class="dialog-confirm" bindtap="onConfirmDelete">
+          <text class="confirm-text">确认删除</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
